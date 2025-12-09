@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    https://www.toptal.com/javascript/asynchronous-javascript-async-await-tutorial
+    <ol>
+        <li>callbacks</li>
+        <li>promises</li>
+        <li>async await</li>
+    </ol>
+    <button onclick="handleClick(green)">klikk her</button>
+    <button onclick="handleClick(blue)">klikk her</button>
+    <script>
+
+        // a(function () { }){
+        //     b(function () {
+        //         c(function () {
+        //             d(function () {
+        //                 // do something
+        //             })
+        //         })
+        //     })
+        // }
+
+
+        let count = 0;
+
+        function handleClick(callbackFunction) {
+            count++;
+            if (count >= 4) {
+                callbackFunction();
+            }
+        }
+
+        function green() {
+            document.body.style.backgroundColor = "green";
+        }
+        function blue() {
+            document.body.style.backgroundColor = "blue";
+        }
+
+        // setTimeout(green, 2000);
+    </script>
+
+
+</body>
+
+</html>

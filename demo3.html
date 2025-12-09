@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script>
+        let promise;
+
+        run();
+
+        async function run(){
+            const answer1 = await ask("spm1?");
+            console.log("Answer 1:", answer1);
+            const answer2 = await ask("spm2?");
+            console.log("Answer 2:", answer2);
+            const answer3 = await ask("spm3?");
+            console.log("Answer 3:", answer3);
+        }
+
+
+
+        function ask(question){            
+            promise = new Promise((resolve, reject) => {
+                document.getElementById("app").innerHTML = `
+                    <div>
+                        <p>${question}</p>
+                        <button id="yes">Yes</button>
+                        <button id="no">No</button>
+                    </div>
+                `;
+                document.getElementById("yes").onclick = () => resolve("yes");
+                document.getElementById("no").onclick = () => resolve("no");
+            });
+            return promise;
+        }
+    </script>
+</body>
+
+</html>
